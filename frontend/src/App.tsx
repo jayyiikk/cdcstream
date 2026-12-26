@@ -122,6 +122,7 @@ export default function App() {
       ws.onopen = () => {
         attempt = 0;
         setWsState("connected");
+        scheduleRefresh();
       };
       ws.onmessage = (msg) => {
         try {
@@ -632,7 +633,7 @@ export default function App() {
               </div>
 
               {/* High-Density Event Table */}
-              <div className="flex-1 overflow-y-auto">
+              <div className="flex-1 overflow-auto">
                 {filteredEvents.length === 0 ? (
                   <div className="flex h-full flex-col items-center justify-center px-6 text-center">
                     <p className="text-sm font-medium text-slate-700">No matching CDC events</p>
@@ -724,13 +725,13 @@ export default function App() {
           )}
         </main>
 
-        {/* Right Detail Inspector Drawer (always visible on xl, slide-over below xl when selected) */}
+        {/* Right Detail Inspector Drawer (side-by-side at lg+, slide-over only on narrow screens) */}
         {nav === "stream" && (
           <div
             className={`${
               selectedEvent
-                ? "fixed inset-y-12 right-0 z-30 w-[360px] shadow-xl xl:static xl:inset-auto xl:z-auto xl:shadow-none"
-                : "hidden xl:block xl:w-[360px]"
+                ? "fixed inset-y-12 right-0 z-30 w-[340px] shadow-xl lg:static lg:inset-auto lg:z-auto lg:w-[320px] lg:shadow-none xl:w-[360px]"
+                : "hidden lg:block lg:w-[320px] xl:w-[360px]"
             } shrink-0`}
           >
             <EventInspector event={selectedEvent} onClose={() => setSelectedEvent(null)} />
