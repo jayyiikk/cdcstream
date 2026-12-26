@@ -10,10 +10,10 @@ import { DltView } from "./components/DltView";
 type NavTab = "stream" | "partitions" | "consistency" | "dlt";
 
 const OP_STYLES: Record<DebeziumOp, { label: string; cls: string }> = {
-  c: { label: "INSERT", cls: "bg-[#dbfa00] text-[#030405]" },
-  u: { label: "UPDATE", cls: "bg-[#030405] text-white" },
-  d: { label: "DELETE", cls: "bg-[#f33615] text-white" },
-  r: { label: "SNAPSHOT", cls: "bg-neutral-200 text-[#030405]" },
+  c: { label: "INSERT", cls: "bg-emerald-50 text-emerald-800 ring-1 ring-inset ring-emerald-200" },
+  u: { label: "UPDATE", cls: "bg-neutral-100 text-neutral-800 ring-1 ring-inset ring-neutral-300" },
+  d: { label: "DELETE", cls: "bg-rose-50 text-rose-700 ring-1 ring-inset ring-rose-200" },
+  r: { label: "SNAPSHOT", cls: "bg-neutral-100 text-neutral-600 ring-1 ring-inset ring-neutral-200" },
 };
 
 function formatUsd(cents: number | undefined): string {
@@ -286,22 +286,22 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen bg-white text-[#030405]">
-      {/* Ebanah Obsidian Hero Header (#030405) */}
-      <header className="sticky top-0 z-40 border-b border-neutral-800 bg-[#030405] text-white">
-        <div className="mx-auto flex max-w-[1440px] flex-wrap items-center justify-between gap-4 px-6 py-4">
+    <div className="min-h-screen bg-[#f5f5f2] text-[#14161a]">
+      {/* Calm Charcoal Header (#14161A) */}
+      <header className="sticky top-0 z-40 border-b border-neutral-800 bg-[#14161a] text-white">
+        <div className="mx-auto flex max-w-[1440px] flex-wrap items-center justify-between gap-4 px-6 py-3.5">
           <div className="flex items-center gap-6">
             <div className="flex items-center gap-2">
-              <span className="font-display text-xl font-black tracking-tight text-white">
-                CDCSTREAM<span className="text-[#f33615]">.</span>
+              <span className="font-display text-lg font-extrabold tracking-tight text-white">
+                CDCSTREAM<span className="text-[#d9381e]">.</span>
               </span>
-              <span className="ml-2 inline-flex items-center gap-1.5 rounded-full border border-neutral-800 bg-neutral-900 px-3 py-1 font-mono text-[11px] font-semibold">
+              <span className="ml-2 inline-flex items-center gap-1.5 rounded-full border border-neutral-800 bg-neutral-900 px-3 py-1 font-mono text-[11px] font-medium">
                 <span
                   className={`h-2 w-2 rounded-full ${
-                    wsState === "connected" ? "volt-pulse bg-[#dbfa00]" : "bg-[#f33615]"
+                    wsState === "connected" ? "bg-emerald-400" : "bg-amber-400"
                   }`}
                 />
-                <span className={wsState === "connected" ? "text-[#dbfa00]" : "text-neutral-300"}>
+                <span className="text-neutral-300">
                   {wsState === "connected" ? `LIVE · ${status?.active_ws_clients ?? 1} WS` : "RECONNECTING"}
                 </span>
               </span>
@@ -320,8 +320,8 @@ export default function App() {
                   key={id}
                   type="button"
                   onClick={() => setNav(id)}
-                  className={`rounded-full px-4 py-1.5 text-xs font-bold tracking-wide transition-colors ${
-                    nav === id ? "bg-white text-[#030405]" : "text-neutral-400 hover:text-[#f33615]"
+                  className={`rounded-full px-3.5 py-1.5 text-xs font-semibold transition-colors ${
+                    nav === id ? "bg-white text-[#14161a]" : "text-neutral-400 hover:text-white"
                   }`}
                 >
                   {label}
@@ -330,12 +330,12 @@ export default function App() {
             </nav>
           </div>
 
-          <div className="flex items-center gap-2.5">
+          <div className="flex items-center gap-2">
             <button
               type="button"
               onClick={handleBurst}
               disabled={busy}
-              className="inline-flex items-center gap-1.5 rounded-full bg-[#dbfa00] px-5 py-2 text-xs font-black text-[#030405] transition-colors hover:bg-white disabled:opacity-50"
+              className="inline-flex items-center gap-1.5 rounded-full bg-white px-4 py-1.5 text-xs font-bold text-[#14161a] transition-colors hover:bg-neutral-200 disabled:opacity-50"
             >
               <Zap className="h-3.5 w-3.5" />
               Burst 25
@@ -344,7 +344,7 @@ export default function App() {
               type="button"
               onClick={handleReplayLast}
               disabled={busy}
-              className="inline-flex items-center gap-1.5 rounded-full border-2 border-neutral-700 px-4 py-1.5 text-xs font-bold text-white transition-colors hover:border-white disabled:opacity-50"
+              className="inline-flex items-center gap-1.5 rounded-full border border-neutral-700 px-3.5 py-1.5 text-xs font-semibold text-neutral-200 transition-colors hover:border-neutral-400 hover:text-white disabled:opacity-50"
             >
               <Repeat className="h-3.5 w-3.5" />
               Replay
@@ -353,7 +353,7 @@ export default function App() {
               type="button"
               onClick={handleVerify}
               disabled={verifying}
-              className="inline-flex items-center gap-1.5 rounded-full bg-[#f33615] px-5 py-2 text-xs font-black text-white transition-colors hover:bg-white hover:text-[#030405] disabled:opacity-50"
+              className="inline-flex items-center gap-1.5 rounded-full bg-[#d9381e] px-4 py-1.5 text-xs font-bold text-white transition-colors hover:bg-[#be2e17] disabled:opacity-50"
             >
               <ShieldCheck className="h-3.5 w-3.5" />
               {verifying ? "Auditing..." : "Verify SHA-256"}
@@ -362,15 +362,14 @@ export default function App() {
         </div>
       </header>
 
-      {/* Main High-Contrast Editorial Canvas */}
-      <div className="mx-auto max-w-[1440px] space-y-6 px-6 py-6">
-        {/* Bold Title Row + Prometheus Link */}
+      {/* Soft Warm-Neutral Canvas (#F5F5F2 — zero pure-white glare) */}
+      <div className="mx-auto max-w-[1440px] space-y-5 px-6 py-5">
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
-            <h1 className="font-display text-3xl font-black leading-tight text-[#030405] md:text-4xl">
-              Real-Time WAL <span className="text-[#f33615]">Change Data Capture</span>
+            <h1 className="font-display text-2xl font-extrabold leading-tight text-[#14161a] md:text-3xl">
+              Real-Time WAL Change Data Capture
             </h1>
-            <p className="mt-1 text-sm text-neutral-500">
+            <p className="mt-1 text-xs text-neutral-500">
               PostgreSQL / SQLite WAL → Debezium JSON → 4-Partition Broker → Idempotent Replica &amp; WebSocket Fan-Out
             </p>
           </div>
@@ -378,7 +377,7 @@ export default function App() {
             href="/metrics"
             target="_blank"
             rel="noreferrer"
-            className="border-b-2 border-[#030405] pb-0.5 font-mono text-xs font-bold text-[#030405] transition-colors hover:border-[#f33615] hover:text-[#f33615]"
+            className="border-b border-neutral-400 pb-0.5 font-mono text-xs font-semibold text-neutral-700 transition-colors hover:border-[#14161a] hover:text-[#14161a]"
           >
             GET /metrics (Prometheus) →
           </a>
@@ -395,8 +394,8 @@ export default function App() {
         {/* Workspace Area */}
         {nav === "stream" ? (
           <div className="grid grid-cols-1 gap-5 lg:grid-cols-[minmax(0,1fr)_370px]">
-            {/* Left: Crisp High-Contrast Stream Table */}
-            <main className="flex min-w-0 flex-col overflow-hidden rounded-[1.75rem] border-2 border-neutral-200 bg-white">
+            {/* Left: Calm High-Contrast Stream Table */}
+            <main className="flex min-w-0 flex-col overflow-hidden rounded-3xl border border-neutral-200/90 bg-white">
               {/* SQL Mutation Composer */}
               <form
                 onSubmit={handleMutate}
@@ -579,7 +578,7 @@ export default function App() {
                               }
                             }}
                             className={`group cursor-pointer transition-colors ${
-                              isSelected ? "bg-[#dbfa00]/25" : "hover:bg-neutral-50"
+                              isSelected ? "bg-[#f0f0ec]" : "hover:bg-neutral-50"
                             }`}
                           >
                             <td className="px-5 py-3 font-mono font-bold tabular-nums text-[#030405]">
@@ -635,13 +634,13 @@ export default function App() {
         )}
       </div>
 
-      {/* Transient Ebanah Toast */}
+      {/* Transient Calm Toast */}
       {toast && (
         <div
           role="status"
           aria-live="polite"
-          className={`fixed right-6 bottom-6 z-50 rounded-full px-5 py-2.5 text-xs font-bold shadow-lg ${
-            toast.kind === "ok" ? "bg-[#030405] text-[#dbfa00]" : "bg-[#f33615] text-white"
+          className={`fixed right-6 bottom-6 z-50 rounded-full px-5 py-2.5 text-xs font-semibold shadow-lg ${
+            toast.kind === "ok" ? "bg-[#14161a] text-white" : "bg-[#d9381e] text-white"
           }`}
         >
           {toast.text}

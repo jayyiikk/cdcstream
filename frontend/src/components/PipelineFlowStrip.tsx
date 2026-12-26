@@ -15,99 +15,106 @@ export function PipelineFlowStrip({
   onNavigate,
 }: PipelineFlowStripProps) {
   return (
-    <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
-      {/* Card 1: Brand Black (#030405) */}
+    <div className="grid grid-cols-2 gap-3.5 lg:grid-cols-4">
+      {/* Card 1: Calm Charcoal Anchor (#14161A) */}
       <button
         type="button"
         onClick={() => onNavigate("partitions")}
-        className="group flex flex-col justify-between rounded-[1.75rem] bg-[#030405] p-6 text-left text-white transition-transform duration-200 hover:-translate-y-1"
+        className="group flex flex-col justify-between rounded-3xl bg-[#14161a] p-5 text-left text-white transition-transform duration-150 hover:-translate-y-0.5"
       >
         <div className="flex items-center justify-between">
-          <span className="font-mono text-[11px] font-semibold uppercase tracking-widest text-neutral-400">
-            01 · Kafka Broker
-          </span>
-          <ArrowUpRight className="h-4 w-4 text-neutral-500 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#dbfa00]" />
+          <span className="font-mono text-[11px] font-medium text-neutral-400">01 · Kafka Broker</span>
+          <ArrowUpRight className="h-4 w-4 text-neutral-500 transition-colors group-hover:text-white" />
         </div>
-        <div className="mt-4">
-          <div className="font-display text-4xl font-black leading-none tabular-nums">
+        <div className="mt-3.5">
+          <div className="font-display text-3xl font-extrabold leading-none tabular-nums">
             {(status?.processed_count ?? 0).toLocaleString()}
           </div>
           <div className="mt-2 flex items-center justify-between text-xs text-neutral-400">
             <span>Applied WAL events</span>
-            <span className={`font-mono text-[11px] ${pulseActive ? "text-[#dbfa00]" : "text-neutral-500"}`}>
+            <span className={`font-mono text-[11px] ${pulseActive ? "text-emerald-400" : "text-neutral-500"}`}>
               4 partitions
             </span>
           </div>
         </div>
       </button>
 
-      {/* Card 2: Brand Acid Yellow (#dbfa00) */}
+      {/* Card 2: Soft Elevated White */}
       <button
         type="button"
         onClick={() => onNavigate("stream")}
-        className="group flex flex-col justify-between rounded-[1.75rem] bg-[#dbfa00] p-6 text-left text-[#030405] transition-transform duration-200 hover:-translate-y-1"
+        className="group flex flex-col justify-between rounded-3xl border border-neutral-200/90 bg-white p-5 text-left text-[#14161a] transition-all duration-150 hover:-translate-y-0.5 hover:border-neutral-300"
       >
         <div className="flex items-center justify-between">
-          <span className="font-mono text-[11px] font-bold uppercase tracking-widest text-[#030405]/70">
+          <span className="flex items-center gap-1.5 font-mono text-[11px] font-medium text-neutral-500">
+            <span className="h-2 w-2 rounded-full bg-amber-500" />
             02 · Idempotent Sink
           </span>
-          <ArrowUpRight className="h-4 w-4 text-[#030405]/60 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#030405]" />
+          <ArrowUpRight className="h-4 w-4 text-neutral-400 transition-colors group-hover:text-[#14161a]" />
         </div>
-        <div className="mt-4">
-          <div className="font-display text-4xl font-black leading-none tabular-nums">
+        <div className="mt-3.5">
+          <div className="font-display text-3xl font-extrabold leading-none tabular-nums">
             {(status?.deduplicated_count ?? 0).toLocaleString()}
           </div>
-          <div className="mt-2 flex items-center justify-between text-xs font-medium text-[#030405]/75">
+          <div className="mt-2 flex items-center justify-between text-xs text-neutral-500">
             <span>Replays deduplicated</span>
-            <span className="font-mono text-[11px] font-bold">LSN guard</span>
+            <span className="font-mono text-[11px] text-neutral-400">LSN guard</span>
           </div>
         </div>
       </button>
 
-      {/* Card 3: Brand Vermilion Red (#f33615) */}
+      {/* Card 3: Soft Elevated White (only red dot if DLT > 0) */}
       <button
         type="button"
         onClick={() => onNavigate("dlt")}
-        className="group flex flex-col justify-between rounded-[1.75rem] bg-[#f33615] p-6 text-left text-white transition-transform duration-200 hover:-translate-y-1"
+        className="group flex flex-col justify-between rounded-3xl border border-neutral-200/90 bg-white p-5 text-left text-[#14161a] transition-all duration-150 hover:-translate-y-0.5 hover:border-neutral-300"
       >
         <div className="flex items-center justify-between">
-          <span className="font-mono text-[11px] font-bold uppercase tracking-widest text-white/80">
+          <span className="flex items-center gap-1.5 font-mono text-[11px] font-medium text-neutral-500">
+            <span
+              className={`h-2 w-2 rounded-full ${(status?.dlt_count ?? 0) > 0 ? "bg-[#d9381e]" : "bg-neutral-300"}`}
+            />
             03 · Dead-Letter Topic
           </span>
-          <ArrowUpRight className="h-4 w-4 text-white/75 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-white" />
+          <ArrowUpRight className="h-4 w-4 text-neutral-400 transition-colors group-hover:text-[#14161a]" />
         </div>
-        <div className="mt-4">
-          <div className="font-display text-4xl font-black leading-none tabular-nums">
+        <div className="mt-3.5">
+          <div className="font-display text-3xl font-extrabold leading-none tabular-nums">
             {(status?.dlt_count ?? 0).toLocaleString()}
           </div>
-          <div className="mt-2 flex items-center justify-between text-xs text-white/85">
+          <div className="mt-2 flex items-center justify-between text-xs text-neutral-500">
             <span>Quarantined envelopes</span>
-            <span className="font-mono text-[11px]">orders.dlt</span>
+            <span className="font-mono text-[11px] text-neutral-400">orders.dlt</span>
           </div>
         </div>
       </button>
 
-      {/* Card 4: Crisp White with Bold 2px Border */}
+      {/* Card 4: Soft Elevated White */}
       <button
         type="button"
         onClick={() => onNavigate("consistency")}
-        className="group flex flex-col justify-between rounded-[1.75rem] border-2 border-[#030405] bg-white p-6 text-left text-[#030405] transition-transform duration-200 hover:-translate-y-1"
+        className="group flex flex-col justify-between rounded-3xl border border-neutral-200/90 bg-white p-5 text-left text-[#14161a] transition-all duration-150 hover:-translate-y-0.5 hover:border-neutral-300"
       >
         <div className="flex items-center justify-between">
-          <span className="font-mono text-[11px] font-bold uppercase tracking-widest text-[#f33615]">
+          <span className="flex items-center gap-1.5 font-mono text-[11px] font-medium text-neutral-500">
+            <span
+              className={`h-2 w-2 rounded-full ${
+                consistency ? (consistency.consistent ? "bg-emerald-600" : "bg-[#d9381e]") : "bg-emerald-500"
+              }`}
+            />
             04 · Replica &amp; SHA-256
           </span>
-          <ArrowUpRight className="h-4 w-4 text-[#030405]/50 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#f33615]" />
+          <ArrowUpRight className="h-4 w-4 text-neutral-400 transition-colors group-hover:text-[#14161a]" />
         </div>
-        <div className="mt-4">
-          <div className="font-display text-4xl font-black leading-none tabular-nums">
+        <div className="mt-3.5">
+          <div className="font-display text-3xl font-extrabold leading-none tabular-nums">
             {(status?.replica_rows ?? 0).toLocaleString()}
           </div>
-          <div className="mt-2 flex items-center justify-between text-xs font-medium text-neutral-600">
-            <span>{consistency ? (consistency.consistent ? "100% SHA-256 match" : "Drift detected") : "Live replica rows"}</span>
-            <span className="font-mono text-[11px] font-semibold text-[#030405]">
-              p50 {status?.lag_p50_ms ?? 0}ms
+          <div className="mt-2 flex items-center justify-between text-xs text-neutral-500">
+            <span>
+              {consistency ? (consistency.consistent ? "100% SHA-256 match" : "Drift detected") : "Live replica rows"}
             </span>
+            <span className="font-mono text-[11px] text-neutral-400">p50 {status?.lag_p50_ms ?? 0}ms</span>
           </div>
         </div>
       </button>

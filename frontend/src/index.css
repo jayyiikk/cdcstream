@@ -2,23 +2,23 @@
 
 @layer base {
   :root {
-    --brand-black: #030405;
-    --brand-red: #f33615;
-    --brand-yellow: #dbfa00;
+    --brand-black: #0f1115;
+    --brand-accent: #d9381e;
+    --canvas: #f5f5f2;
     --font-display: "Alexandria", "Space Grotesk", sans-serif;
     --font-sans: "Space Grotesk", "Alexandria", sans-serif;
     --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
   }
 
   ::selection {
-    background-color: #dbfa00;
-    color: #030405;
+    background-color: #0f1115;
+    color: #ffffff;
   }
 
   body {
     font-family: var(--font-sans);
-    color: #030405;
-    background-color: #ffffff;
+    color: #14161a;
+    background-color: #f5f5f2;
   }
 
   h1,
@@ -40,23 +40,7 @@
   }
 
   *:focus-visible {
-    outline: 2px solid #f33615;
+    outline: 2px solid #0f1115;
     outline-offset: 2px;
   }
-}
-
-@keyframes pulseVolt {
-  0%,
-  100% {
-    opacity: 1;
-    transform: scale(1);
-  }
-  50% {
-    opacity: 0.45;
-    transform: scale(1.35);
-  }
-}
-
-.volt-pulse {
-  animation: pulseVolt 1.6s ease-in-out infinite;
 }

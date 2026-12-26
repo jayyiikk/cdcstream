@@ -14,7 +14,7 @@ function formatUsd(cents: number): string {
 function HighlightedJson({ value }: { value: unknown }) {
   const lines = JSON.stringify(value, null, 2).split("\n");
   return (
-    <pre className="overflow-x-auto rounded-2xl border border-neutral-800 bg-black p-4 font-mono text-[11px] leading-relaxed text-neutral-200">
+    <pre className="overflow-x-auto rounded-2xl border border-neutral-800 bg-[#0d0f12] p-4 font-mono text-[11px] leading-relaxed text-neutral-300">
       {lines.map((line, idx) => {
         const match = line.match(/^(\s*)"([^"]+)":\s*(.*)$/);
         if (!match) {
@@ -26,12 +26,12 @@ function HighlightedJson({ value }: { value: unknown }) {
         }
         const [, indent, key, rest] = match;
         const valColor = rest.startsWith('"')
-          ? "text-[#dbfa00]"
+          ? "text-emerald-300"
           : rest.startsWith("null")
             ? "text-neutral-500"
             : /^-?\d/.test(rest)
-              ? "text-[#f33615]"
-              : "text-white";
+              ? "text-amber-300"
+              : "text-neutral-200";
         return (
           <div key={idx}>
             <span>{indent}</span>
@@ -51,9 +51,9 @@ export function EventInspector({ event, onClose }: EventInspectorProps) {
 
   if (!event) {
     return (
-      <aside className="flex h-full flex-col items-center justify-center rounded-[1.75rem] bg-[#030405] px-7 text-center text-white">
-        <p className="font-display text-lg font-black">Event Inspector</p>
-        <p className="mt-2 max-w-[230px] text-xs leading-relaxed text-neutral-400">
+      <aside className="flex h-full flex-col items-center justify-center rounded-3xl border border-neutral-200/90 bg-white px-7 text-center">
+        <p className="font-display text-base font-bold text-[#14161a]">Event Inspector</p>
+        <p className="mt-1.5 max-w-[230px] text-xs leading-relaxed text-neutral-500">
           Select any CDC row to inspect its before/after diff, LSN watermark, and raw Debezium JSON payload.
         </p>
       </aside>
@@ -82,28 +82,28 @@ export function EventInspector({ event, onClose }: EventInspectorProps) {
 
   const opPill =
     event.op === "c"
-      ? "bg-[#dbfa00] text-[#030405]"
+      ? "bg-emerald-500/15 text-emerald-300"
       : event.op === "u"
-        ? "bg-white text-[#030405]"
-        : "bg-[#f33615] text-white";
+        ? "bg-neutral-700 text-neutral-100"
+        : "bg-rose-500/20 text-rose-300";
 
   return (
-    <aside className="flex h-full flex-col overflow-hidden rounded-[1.75rem] bg-[#030405] text-white">
+    <aside className="flex h-full flex-col overflow-hidden rounded-3xl bg-[#14161a] text-neutral-100">
       <div className="flex items-center justify-between border-b border-neutral-800 px-5 py-4">
         <div className="flex items-center gap-2.5">
-          <span className={`rounded-full px-2.5 py-0.5 font-mono text-[10px] font-bold ${opPill}`}>
+          <span className={`rounded-full px-2.5 py-0.5 font-mono text-[10px] font-semibold ${opPill}`}>
             {event.op === "c" ? "INSERT" : event.op === "u" ? "UPDATE" : "DELETE"}
           </span>
-          <span className="font-mono text-xs font-bold text-white">LSN #{event.source.lsn}</span>
+          <span className="font-mono text-xs font-semibold text-white">LSN #{event.source.lsn}</span>
           <span className="font-mono text-[11px] text-neutral-500">tx {event.source.txId}</span>
         </div>
         <div className="flex items-center gap-1.5">
           <button
             type="button"
             onClick={handleCopy}
-            className="inline-flex h-7 items-center gap-1 rounded-full border border-neutral-700 px-2.5 text-[11px] font-semibold text-neutral-200 transition-colors hover:border-[#dbfa00] hover:text-[#dbfa00]"
+            className="inline-flex h-7 items-center gap-1 rounded-full border border-neutral-700 px-2.5 text-[11px] font-medium text-neutral-300 transition-colors hover:border-neutral-500 hover:text-white"
           >
-            {copied ? <Check className="h-3 w-3 text-[#dbfa00]" /> : <Copy className="h-3 w-3" />}
+            {copied ? <Check className="h-3 w-3 text-emerald-400" /> : <Copy className="h-3 w-3" />}
             {copied ? "Copied" : "Copy"}
           </button>
           <button
@@ -121,8 +121,8 @@ export function EventInspector({ event, onClose }: EventInspectorProps) {
         <button
           type="button"
           onClick={() => setTab("diff")}
-          className={`rounded-full px-3.5 py-1 text-xs font-bold transition-colors ${
-            tab === "diff" ? "bg-white text-[#030405]" : "text-neutral-400 hover:text-white"
+          className={`rounded-full px-3.5 py-1 text-xs font-semibold transition-colors ${
+            tab === "diff" ? "bg-white text-[#14161a]" : "text-neutral-400 hover:text-white"
           }`}
         >
           Row Diff
@@ -130,8 +130,8 @@ export function EventInspector({ event, onClose }: EventInspectorProps) {
         <button
           type="button"
           onClick={() => setTab("json")}
-          className={`rounded-full px-3.5 py-1 text-xs font-bold transition-colors ${
-            tab === "json" ? "bg-white text-[#030405]" : "text-neutral-400 hover:text-white"
+          className={`rounded-full px-3.5 py-1 text-xs font-semibold transition-colors ${
+            tab === "json" ? "bg-white text-[#14161a]" : "text-neutral-400 hover:text-white"
           }`}
         >
           Debezium JSON
@@ -142,13 +142,13 @@ export function EventInspector({ event, onClose }: EventInspectorProps) {
         {tab === "diff" ? (
           <div className="space-y-4">
             <div className="grid grid-cols-2 gap-2.5">
-              <div className="rounded-2xl border border-neutral-800 bg-neutral-900/80 p-3">
+              <div className="rounded-2xl border border-neutral-800 bg-neutral-900/70 p-3">
                 <div className="font-mono text-[10px] uppercase tracking-wider text-neutral-500">Partition</div>
-                <div className="mt-1 font-mono text-sm font-bold text-white">P{event.partition ?? 0}</div>
+                <div className="mt-1 font-mono text-sm font-semibold text-white">P{event.partition ?? 0}</div>
               </div>
-              <div className="rounded-2xl border border-neutral-800 bg-neutral-900/80 p-3">
+              <div className="rounded-2xl border border-neutral-800 bg-neutral-900/70 p-3">
                 <div className="font-mono text-[10px] uppercase tracking-wider text-neutral-500">E2E Lag</div>
-                <div className="mt-1 font-mono text-sm font-bold tabular-nums text-[#dbfa00]">
+                <div className="mt-1 font-mono text-sm font-semibold tabular-nums text-neutral-100">
                   {event.lag_ms ?? 0} ms
                 </div>
               </div>
@@ -165,23 +165,23 @@ export function EventInspector({ event, onClose }: EventInspectorProps) {
                   <div
                     key={f}
                     className={`rounded-2xl border px-3.5 py-2.5 ${
-                      changed ? "border-neutral-700 bg-neutral-900" : "border-neutral-800/80 bg-neutral-950"
+                      changed ? "border-neutral-700 bg-neutral-900" : "border-neutral-800/70 bg-neutral-950/60"
                     }`}
                   >
                     <div className="mb-1.5 flex items-center justify-between">
-                      <span className="font-mono text-[11px] font-semibold text-neutral-400">{f}</span>
+                      <span className="font-mono text-[11px] font-medium text-neutral-400">{f}</span>
                       {changed && (
-                        <span className="rounded-full bg-[#f33615] px-2 py-0.5 font-mono text-[9px] font-bold text-white">
-                          CHANGED
+                        <span className="rounded-full bg-neutral-800 px-2 py-0.5 font-mono text-[9px] font-semibold text-neutral-200">
+                          MODIFIED
                         </span>
                       )}
                     </div>
                     <div className="flex items-center gap-2 font-mono text-[11px]">
-                      <span className="truncate rounded-md bg-neutral-800 px-2 py-0.5 text-neutral-400">
+                      <span className="truncate rounded-md bg-neutral-800/90 px-2 py-0.5 text-neutral-400">
                         {fmt(bVal)}
                       </span>
                       <ArrowRight className="h-3 w-3 shrink-0 text-neutral-600" />
-                      <span className="truncate rounded-md bg-[#dbfa00]/15 px-2 py-0.5 font-semibold text-[#dbfa00]">
+                      <span className="truncate rounded-md bg-emerald-500/15 px-2 py-0.5 font-medium text-emerald-300">
                         {fmt(aVal)}
                       </span>
                     </div>
