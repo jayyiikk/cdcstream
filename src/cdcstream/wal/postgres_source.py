@@ -114,6 +114,11 @@ class LocalWALSourceDB:
         with contextlib.closing(self._connect()) as conn:
             return int(conn.execute("SELECT COUNT(*) FROM orders").fetchone()[0])
 
+    def next_tx_id(self) -> int:
+        with contextlib.closing(self._connect()) as conn:
+            val = conn.execute("SELECT COALESCE(MAX(tx_id), 0) FROM wal_outbox").fetchone()[0]
+        return int(val) + 1
+
     @staticmethod
     def _make_env(
         lsn: int,

@@ -115,6 +115,10 @@ class IdempotentCDCProcessor:
             conn.commit()
         return applied
 
+    def replica_row_count(self) -> int:
+        with contextlib.closing(self._connect()) as conn:
+            return int(conn.execute("SELECT COUNT(*) FROM replica_orders").fetchone()[0])
+
     def replica_hashes(self) -> dict[str, str]:
         with contextlib.closing(self._connect()) as conn:
             rows = conn.execute("SELECT order_id, customer, status, amount_cents FROM replica_orders").fetchall()

@@ -57,7 +57,7 @@ def test_websocket_fanout_backpressure_protection():
 
 
 def test_control_plane_websocket_e2e_and_prometheus_metrics(tmp_path: Path):
-    app = create_app(data_dir=tmp_path / "rt")
+    app = create_app(data_dir=tmp_path / "rt", seed_initial=False)
     with TestClient(app) as client:
         assert client.get("/").status_code == 200
         assert client.get("/api/health").json()["status"] == "ok"
@@ -79,3 +79,20 @@ def test_control_plane_websocket_e2e_and_prometheus_metrics(tmp_path: Path):
         prom = client.get("/metrics")
         assert prom.status_code == 200
         assert "cdcstream_events_processed_total 1" in prom.text
+
+        # Burst, replay-last, inject-malformed, and input validation checks
+        burst = client.post("/api/burst", json={"count": 5, "include_replay": True, "include_malformed": True})
+        assert burst.status_code == 200
+        assert burst.json()["burst_applied"] == 5
+        assert burst.json()["deduplicated_total"] >= 1
+        assert burst.json()["dlt_total"] >= 1
+
+        rep = client.post("/api/replay-last")
+        assert rep.status_code == 200
+        assert rep.json()["deduplicated"] is True
+
+        dlt = client.get("/api/dlt").json()
+        assert len(dlt["records"]) >= 1
+
+        assert client.get("/api/events?limit=invalid").status_code == 400
+        assert client.post("/api/mutate", json={"op": "c", "order_id": "ORD-NEG", "amount_cents": -5}).status_code == 400
