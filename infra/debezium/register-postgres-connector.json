@@ -1,0 +1,21 @@
+{
+  "name": "cdcstream-postgres-orders",
+  "config": {
+    "connector.class": "io.debezium.connector.postgresql.PostgresConnector",
+    "plugin.name": "pgoutput",
+    "database.hostname": "postgres",
+    "database.port": "5432",
+    "database.user": "cdc",
+    "database.password": "cdc",
+    "database.dbname": "orders_db",
+    "topic.prefix": "cdc",
+    "table.include.list": "public.orders",
+    "slot.name": "cdcstream_orders_slot",
+    "publication.autocreate.mode": "filtered",
+    "tombstones.on.delete": "true",
+    "key.converter": "org.apache.kafka.connect.json.JsonConverter",
+    "value.converter": "org.apache.kafka.connect.json.JsonConverter",
+    "key.converter.schemas.enable": "false",
+    "value.converter.schemas.enable": "false"
+  }
+}
