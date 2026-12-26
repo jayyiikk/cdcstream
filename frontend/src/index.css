@@ -2,15 +2,31 @@
 
 @layer base {
   :root {
-    --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    --brand-black: #030405;
+    --brand-red: #f33615;
+    --brand-yellow: #dbfa00;
+    --font-display: "Alexandria", "Space Grotesk", sans-serif;
+    --font-sans: "Space Grotesk", "Alexandria", sans-serif;
     --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  }
+
+  ::selection {
+    background-color: #dbfa00;
+    color: #030405;
   }
 
   body {
     font-family: var(--font-sans);
-    color: #0f172a;
-    background-color: #f1f5f9;
-    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    color: #030405;
+    background-color: #ffffff;
+  }
+
+  h1,
+  h2,
+  h3,
+  .font-display {
+    font-family: var(--font-display);
+    letter-spacing: -0.025em;
   }
 
   code,
@@ -24,45 +40,23 @@
   }
 
   *:focus-visible {
-    outline: 2px solid #4f46e5;
+    outline: 2px solid #f33615;
     outline-offset: 2px;
   }
 }
 
-.surface-card {
-  background: #ffffff;
-  border: 1px solid rgba(15, 23, 42, 0.08);
-  box-shadow:
-    0 1px 2px rgba(15, 23, 42, 0.04),
-    0 6px 20px -4px rgba(15, 23, 42, 0.06);
-}
-
-@keyframes flowDash {
-  to {
-    stroke-dashoffset: -24;
-  }
-}
-
-.animate-flow-dash {
-  stroke-dasharray: 6 6;
-  animation: flowDash 1.1s linear infinite;
-}
-
-@keyframes pulseRing {
-  0% {
-    transform: scale(0.95);
-    opacity: 0.75;
-  }
-  70% {
-    transform: scale(1.8);
-    opacity: 0;
-  }
+@keyframes pulseVolt {
+  0%,
   100% {
-    transform: scale(1.8);
-    opacity: 0;
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.45;
+    transform: scale(1.35);
   }
 }
 
-.live-dot-ring {
-  animation: pulseRing 2s cubic-bezier(0.24, 0, 0.38, 1) infinite;
+.volt-pulse {
+  animation: pulseVolt 1.6s ease-in-out infinite;
 }
